@@ -1,0 +1,963 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-21T23:38:00Z",
+ "show": "Example Show",
+ "sats_per_um": 20,
+ "sats_per_like": 20,
+ "lightning_address": "jar@example.com",
+ "balance_sats": 48040,
+ "totals": {
+  "ums": 1235,
+  "uhs": 333,
+  "likes": 2810,
+  "words": 366123,
+  "episodes": 18,
+  "owed_sats": 76840,
+  "paid_sats": 45940,
+  "billed": {
+   "ums": 1173,
+   "uhs": 0,
+   "likes": 2669,
+   "sats": 76840
+  }
+ },
+ "payers": [
+  "Sam",
+  "Kit"
+ ],
+ "chipped_in": {
+  "total_sats": 2100,
+  "count": 3,
+  "people": [
+   {
+    "name": "Pat",
+    "npub": null,
+    "sats": 1500,
+    "count": 2,
+    "for": [
+     "Robin"
+    ]
+   },
+   {
+    "name": null,
+    "npub": null,
+    "sats": 600,
+    "count": 1,
+    "for": []
+   }
+  ],
+  "for": {
+   "Robin": 1500
+  },
+  "recent": [
+   {
+    "name": "Pat",
+    "sats": 1000,
+    "date": "2026-12-18",
+    "via": "boost",
+    "for": [
+     "Robin"
+    ]
+   }
+  ]
+ },
+ "hosts": [
+  {
+   "name": "Sam",
+   "role": "Host",
+   "pays": true,
+   "ums": 736,
+   "likes": 1673,
+   "uhs": 200,
+   "words": 195910,
+   "paid_in": 0,
+   "sats": 48180
+  },
+  {
+   "name": "Kit",
+   "role": "Host",
+   "pays": true,
+   "ums": 437,
+   "likes": 996,
+   "uhs": 117,
+   "words": 138170,
+   "paid_in": 0,
+   "sats": 28660
+  },
+  {
+   "name": "Robin",
+   "role": "Guest",
+   "pays": false,
+   "ums": 30,
+   "likes": 68,
+   "uhs": 8,
+   "words": 11299,
+   "paid_in": 0,
+   "sats": 1960
+  },
+  {
+   "name": "Jo",
+   "role": "Host",
+   "pays": false,
+   "ums": 2,
+   "likes": 4,
+   "uhs": 0,
+   "words": 3632,
+   "paid_in": 0,
+   "sats": 120
+  },
+  {
+   "name": "Alex",
+   "role": "Host",
+   "pays": false,
+   "ums": 1,
+   "likes": 3,
+   "uhs": 0,
+   "words": 7431,
+   "paid_in": 0,
+   "sats": 80
+  },
+  {
+   "name": null,
+   "ums": 29,
+   "likes": 66,
+   "uhs": 8,
+   "words": 9681,
+   "sats": 1900,
+   "paid_in": 0
+  }
+ ],
+ "compare": {
+  "generated_at": "2026-12-20T00:00:00Z",
+  "model": "large-v3-turbo",
+  "shows": [
+   {
+    "name": "Another Show",
+    "ums": 1200,
+    "uhs": 300,
+    "likes": 900,
+    "words": 100000,
+    "episodes": 10
+   },
+   {
+    "name": "A Third Show",
+    "ums": 250,
+    "uhs": 50,
+    "likes": 400,
+    "words": 110000,
+    "episodes": 8
+   }
+  ]
+ },
+ "episodes": [
+  {
+   "episode": "018",
+   "number": 18,
+   "title": "Episode 18",
+   "date": "2026-12-18",
+   "ums": 137,
+   "uhs": 37,
+   "likes": 311,
+   "billed": {
+    "ums": 137,
+    "uhs": 0,
+    "likes": 311,
+    "sats": 8960
+   },
+   "words": 24286,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 91,
+     "uhs": 25,
+     "likes": 207,
+     "words": 14852
+    },
+    "Kit": {
+     "ums": 46,
+     "uhs": 12,
+     "likes": 104,
+     "words": 9434
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 76,
+    "fillers": 11
+   },
+   "owed_sats": 8960,
+   "paid_sats": 0,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "017",
+   "number": 17,
+   "title": "Episode 17",
+   "date": "2026-12-11",
+   "ums": 116,
+   "uhs": 31,
+   "likes": 264,
+   "billed": {
+    "ums": 116,
+    "uhs": 0,
+    "likes": 264,
+    "sats": 7600
+   },
+   "words": 27862,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 78,
+     "uhs": 21,
+     "likes": 177,
+     "words": 14903
+    },
+    "Kit": {
+     "ums": 38,
+     "uhs": 10,
+     "likes": 87,
+     "words": 12712
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 98,
+    "fillers": 10
+   },
+   "owed_sats": 7600,
+   "paid_sats": 0,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "016",
+   "number": 16,
+   "title": "Episode 16",
+   "date": "2026-12-04",
+   "ums": 135,
+   "uhs": 36,
+   "likes": 306,
+   "billed": {
+    "ums": 135,
+    "uhs": 0,
+    "likes": 306,
+    "sats": 8820
+   },
+   "words": 27103,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 97,
+     "uhs": 26,
+     "likes": 220,
+     "words": 16951
+    },
+    "Kit": {
+     "ums": 38,
+     "uhs": 10,
+     "likes": 86,
+     "words": 9909
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 43,
+    "fillers": 10
+   },
+   "owed_sats": 8820,
+   "paid_sats": 0,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "015",
+   "number": 15,
+   "title": "Episode 15",
+   "date": "2026-11-20",
+   "ums": 84,
+   "uhs": 23,
+   "likes": 192,
+   "billed": {
+    "ums": 84,
+    "uhs": 0,
+    "likes": 192,
+    "sats": 5520
+   },
+   "words": 23706,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 55,
+     "uhs": 15,
+     "likes": 125,
+     "words": 13570
+    },
+    "Kit": {
+     "ums": 29,
+     "uhs": 8,
+     "likes": 67,
+     "words": 10136
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 87,
+    "fillers": 6
+   },
+   "owed_sats": 5520,
+   "paid_sats": 0,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "014",
+   "number": 14,
+   "title": "Episode 14",
+   "date": "2026-11-13",
+   "ums": 63,
+   "uhs": 17,
+   "likes": 142,
+   "billed": {
+    "ums": 63,
+    "uhs": 0,
+    "likes": 142,
+    "sats": 4100
+   },
+   "words": 20252,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 40,
+     "uhs": 11,
+     "likes": 90,
+     "words": 11785
+    },
+    "Kit": {
+     "ums": 23,
+     "uhs": 6,
+     "likes": 52,
+     "words": 8335
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 7,
+    "fillers": 6
+   },
+   "owed_sats": 4100,
+   "paid_sats": 4100,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "013",
+   "number": 13,
+   "title": "Episode 13",
+   "date": "2026-11-06",
+   "ums": 45,
+   "uhs": 12,
+   "likes": 102,
+   "billed": {
+    "ums": 45,
+    "uhs": 0,
+    "likes": 102,
+    "sats": 2940
+   },
+   "words": 19816,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 0,
+     "uhs": 0,
+     "likes": 0,
+     "words": 36
+    },
+    "Kit": {
+     "ums": 45,
+     "uhs": 12,
+     "likes": 102,
+     "words": 12042
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 64,
+    "fillers": 9
+   },
+   "owed_sats": 2940,
+   "paid_sats": 2940,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "012",
+   "number": 12,
+   "title": "Episode 12",
+   "date": "2026-10-30",
+   "ums": 85,
+   "uhs": 23,
+   "likes": 195,
+   "billed": {
+    "ums": 55,
+    "uhs": 0,
+    "likes": 127,
+    "sats": 3640
+   },
+   "words": 24504,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 40,
+     "uhs": 11,
+     "likes": 92,
+     "words": 8866
+    },
+    "Kit": {
+     "ums": 15,
+     "uhs": 4,
+     "likes": 35,
+     "words": 4316
+    },
+    "Robin": {
+     "ums": 30,
+     "uhs": 8,
+     "likes": 68,
+     "words": 11299
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host",
+    "Robin": "Guest"
+   },
+   "per_minute": {
+    "minute": 50,
+    "fillers": 8
+   },
+   "owed_sats": 3640,
+   "paid_sats": 3640,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "011",
+   "number": 11,
+   "title": "Episode 11",
+   "date": "2026-10-23",
+   "ums": 77,
+   "uhs": 21,
+   "likes": 176,
+   "billed": {
+    "ums": 77,
+    "uhs": 0,
+    "likes": 176,
+    "sats": 5060
+   },
+   "words": 22209,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 51,
+     "uhs": 14,
+     "likes": 116,
+     "words": 13878
+    },
+    "Kit": {
+     "ums": 26,
+     "uhs": 7,
+     "likes": 60,
+     "words": 8331
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 60,
+    "fillers": 8
+   },
+   "owed_sats": 5060,
+   "paid_sats": 5060,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "010",
+   "number": 10,
+   "title": "Episode 10",
+   "date": "2026-10-09",
+   "ums": 83,
+   "uhs": 22,
+   "likes": 189,
+   "billed": {
+    "ums": 81,
+    "uhs": 0,
+    "likes": 185,
+    "sats": 5320
+   },
+   "words": 25522,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 46,
+     "uhs": 13,
+     "likes": 106,
+     "words": 11504
+    },
+    "Kit": {
+     "ums": 35,
+     "uhs": 9,
+     "likes": 79,
+     "words": 9711
+    },
+    "Jo": {
+     "ums": 1,
+     "uhs": 0,
+     "likes": 2,
+     "words": 1756
+    },
+    "Alex": {
+     "ums": 1,
+     "uhs": 0,
+     "likes": 2,
+     "words": 2551
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host",
+    "Jo": "Consultant",
+    "Alex": "Consultant"
+   },
+   "per_minute": {
+    "minute": 113,
+    "fillers": 7
+   },
+   "owed_sats": 5320,
+   "paid_sats": 5320,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "009",
+   "number": 9,
+   "title": "Episode 9",
+   "date": "2026-10-02",
+   "ums": 37,
+   "uhs": 10,
+   "likes": 85,
+   "billed": {
+    "ums": 37,
+    "uhs": 0,
+    "likes": 85,
+    "sats": 2440
+   },
+   "words": 19200,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 19,
+     "uhs": 5,
+     "likes": 43,
+     "words": 11278
+    },
+    "Kit": {
+     "ums": 18,
+     "uhs": 5,
+     "likes": 42,
+     "words": 7252
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 18,
+    "fillers": 4
+   },
+   "owed_sats": 2440,
+   "paid_sats": 2440,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "008",
+   "number": 8,
+   "title": "Episode 8",
+   "date": "2026-09-25",
+   "ums": 54,
+   "uhs": 15,
+   "likes": 124,
+   "billed": {
+    "ums": 54,
+    "uhs": 0,
+    "likes": 124,
+    "sats": 3560
+   },
+   "words": 20530,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 33,
+     "uhs": 9,
+     "likes": 76,
+     "words": 13324
+    },
+    "Kit": {
+     "ums": 21,
+     "uhs": 6,
+     "likes": 48,
+     "words": 6948
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 77,
+    "fillers": 8
+   },
+   "owed_sats": 3560,
+   "paid_sats": 3560,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "007",
+   "number": 7,
+   "title": "Episode 7",
+   "date": "2026-09-18",
+   "ums": 19,
+   "uhs": 5,
+   "likes": 44,
+   "billed": {
+    "ums": 18,
+    "uhs": 0,
+    "likes": 41,
+    "sats": 1180
+   },
+   "words": 13363,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 18,
+     "uhs": 5,
+     "likes": 41,
+     "words": 6367
+    },
+    "Jo": {
+     "ums": 1,
+     "uhs": 0,
+     "likes": 2,
+     "words": 1876
+    },
+    "Alex": {
+     "ums": 0,
+     "uhs": 0,
+     "likes": 1,
+     "words": 4880
+    },
+    "Kit": {
+     "ums": 0,
+     "uhs": 0,
+     "likes": 0,
+     "words": 240
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Jo": "Consultant",
+    "Alex": "Consultant",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 24,
+    "fillers": 5
+   },
+   "owed_sats": 1180,
+   "paid_sats": 1180,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "006",
+   "number": 6,
+   "title": "Episode 6",
+   "date": "2026-09-11",
+   "ums": 48,
+   "uhs": 13,
+   "likes": 110,
+   "billed": {
+    "ums": 48,
+    "uhs": 0,
+    "likes": 110,
+    "sats": 3160
+   },
+   "words": 21272,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 29,
+     "uhs": 8,
+     "likes": 66,
+     "words": 12909
+    },
+    "Kit": {
+     "ums": 19,
+     "uhs": 5,
+     "likes": 44,
+     "words": 8242
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 58,
+    "fillers": 6
+   },
+   "owed_sats": 3160,
+   "paid_sats": 3160,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "005",
+   "number": 5,
+   "title": "Episode 5",
+   "date": "2026-09-04",
+   "ums": 60,
+   "uhs": 16,
+   "likes": 135,
+   "billed": {
+    "ums": 60,
+    "uhs": 0,
+    "likes": 135,
+    "sats": 3900
+   },
+   "words": 19943,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 35,
+     "uhs": 9,
+     "likes": 79,
+     "words": 13110
+    },
+    "Kit": {
+     "ums": 25,
+     "uhs": 7,
+     "likes": 56,
+     "words": 6798
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 67,
+    "fillers": 6
+   },
+   "owed_sats": 3900,
+   "paid_sats": 3900,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "004",
+   "number": 4,
+   "title": "Episode 4",
+   "date": "2026-08-28",
+   "ums": 61,
+   "uhs": 17,
+   "likes": 138,
+   "billed": {
+    "ums": 61,
+    "uhs": 0,
+    "likes": 138,
+    "sats": 3980
+   },
+   "words": 15710,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 39,
+     "uhs": 11,
+     "likes": 88,
+     "words": 9085
+    },
+    "Kit": {
+     "ums": 22,
+     "uhs": 6,
+     "likes": 50,
+     "words": 6625
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 49,
+    "fillers": 8
+   },
+   "owed_sats": 3980,
+   "paid_sats": 3980,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "003",
+   "number": 3,
+   "title": "Episode 3",
+   "date": "2026-08-21",
+   "ums": 45,
+   "uhs": 12,
+   "likes": 103,
+   "billed": {
+    "ums": 45,
+    "uhs": 0,
+    "likes": 103,
+    "sats": 2960
+   },
+   "words": 15498,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 19,
+     "uhs": 5,
+     "likes": 43,
+     "words": 8209
+    },
+    "Kit": {
+     "ums": 26,
+     "uhs": 7,
+     "likes": 60,
+     "words": 7075
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 26,
+    "fillers": 8
+   },
+   "owed_sats": 2960,
+   "paid_sats": 2960,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "002",
+   "number": 2,
+   "title": "Episode 2",
+   "date": "2026-08-15",
+   "ums": 34,
+   "uhs": 9,
+   "likes": 77,
+   "billed": {
+    "ums": 34,
+    "uhs": 0,
+    "likes": 77,
+    "sats": 2220
+   },
+   "words": 15228,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 26,
+     "uhs": 7,
+     "likes": 59,
+     "words": 9694
+    },
+    "Kit": {
+     "ums": 8,
+     "uhs": 2,
+     "likes": 18,
+     "words": 5534
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 56,
+    "fillers": 5
+   },
+   "owed_sats": 2220,
+   "paid_sats": 2220,
+   "paid_at": null,
+   "source": "audio"
+  },
+  {
+   "episode": "001",
+   "number": 1,
+   "title": "Episode 1",
+   "date": "2026-08-10",
+   "ums": 23,
+   "uhs": 6,
+   "likes": 51,
+   "billed": {
+    "ums": 23,
+    "uhs": 0,
+    "likes": 51,
+    "sats": 1480
+   },
+   "words": 10119,
+   "speakers": true,
+   "by_speaker": {
+    "Sam": {
+     "ums": 20,
+     "uhs": 5,
+     "likes": 45,
+     "words": 5589
+    },
+    "Kit": {
+     "ums": 3,
+     "uhs": 1,
+     "likes": 6,
+     "words": 4530
+    }
+   },
+   "roles": {
+    "Sam": "Host",
+    "Kit": "Host"
+   },
+   "per_minute": {
+    "minute": 38,
+    "fillers": 6
+   },
+   "owed_sats": 1480,
+   "paid_sats": 1480,
+   "paid_at": null,
+   "source": "audio"
+  }
+ ]
+}

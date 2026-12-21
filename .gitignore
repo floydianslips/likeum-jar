@@ -1,0 +1,12 @@
+# Your settings, secrets and data stay on your machine.
+likeum-jar.toml
+.env
+jar-data/
+jar-boosts.txt
+jar-payments.txt
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/

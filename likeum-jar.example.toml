@@ -1,0 +1,51 @@
+# The Like'um Jar's settings. Copy to likeum-jar.toml and fill in.
+# Nothing secret goes here: the wallet connection strings are environment
+# variables (or a .env file next to this one), see the README.
+
+[show]
+name = "My Show"
+feed = "https://example.com/feed.xml"   # the podcast's RSS feed
+# Counted on every episode. Anyone the feed credits on an episode
+# (<podcast:person>) counts on that episode too.
+hosts = ["Sam"]
+# When the feed and the transcript spell someone differently:
+# credit name = transcript name
+# aliases = { "Sammy J" = "Sam Jones" }
+
+[jar]
+sats_per_um = 20            # uh, um, umm, uhm… all pay this
+# sats_per_like = 20        # a filler "like"; the um rate when left out
+# Whose fillers are billed. Everyone else's are counted and shown, "on the
+# house", and listeners can cover them. Leave out to bill everyone counted.
+payers = ["Sam"]
+# The jar's own lightning address: the page's "cover their ums" button asks
+# it for invoices, and --yes payments go to it.
+lightning_address = "myjar@getalby.com"
+# Optional: boosts whose message names the jar ("um jar", "for Sam's ums")
+# count as chipped in. A JSON file or https URL of rows:
+# {"rows": [{"message", "total_sats", "sender_name", "sender_npub",
+#            "settled_at", "payment_hash", "kind": "boost"}]}
+# boosts = "https://example.com/boosts.json"
+# boost_picks = "jar-boosts.txt"      # payment hashes to count, or "-hash" to leave out
+# host_payments = "jar-payments.txt"  # "HASH = Sam" or "SATS@YYYY-MM-DD = Sam": a payer paying their tab
+
+[pay]
+# Nothing is ever billed until this is set: the first episode (its number,
+# or a date YYYY-MM-DD) that `likeum-jar pay --yes` bills.
+# from_episode = 25
+max_sats_per_episode = 10000  # a runaway count is held, not paid
+
+[hear]
+model = "large-v3-turbo"  # keep every episode on the same model
+device = "auto"           # cuda when there is a GPU, else cpu
+compute_type = "auto"     # float16 on a GPU, int8 on a CPU
+
+[output]
+dir = "jar-data"          # heard/, transcripts/, state.json, jar.json
+# copy_to = "/var/www/html/jar.json"   # also put jar.json where your site serves it
+
+# Optional: compare with other shows, heard and counted the same way.
+# [[compare]]
+# name = "Another Show"
+# feed = "https://example.com/other.xml"
+# episodes = 3            # its latest full episodes; "all" for the whole catalogue

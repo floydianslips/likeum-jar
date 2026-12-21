@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Like'um Jar · example</title>
+  <link rel="stylesheet" href="../widget/likeum-jar.css" />
+  <style>
+    body { margin: 0; background: #f5eedc; }
+    main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    @media (prefers-color-scheme: dark) { body { background: #1d1812; } }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Point data-likeum-jar at the jar.json that `likeum-jar count` writes. -->
+    <div data-likeum-jar="jar.json"></div>
+  </main>
+  <script type="module" src="../widget/likeum-jar.js"></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+/* The Like'um Jar widget. Every colour and font is a custom property on
+ * .likeum-jar: override any of them to match your site, e.g.
+ *   .likeum-jar { --lj-orange: #e4572e; --lj-display-font: 'Playfair Display', serif; }
+ */
+.likeum-jar {
+  --lj-cream: #f5eedc;
+  --lj-cream-d: #ede3c8;
+  --lj-navy: #3a3125;
+  --lj-orange: #f7931a;
+  --lj-green: #5e7d3a;
+  --lj-text: #2d2010;
+  --lj-muted: #6b5a3e;
+  --lj-border: #d4c4a0;
+  --lj-white: #fffdf7;
+  --lj-track: #ede3c8;
+  --lj-font: Georgia, 'Times New Roman', serif;
+  --lj-display-font: Georgia, 'Times New Roman', serif;
+  color: var(--lj-text);
+  font-family: var(--lj-font);
+  line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+  .likeum-jar:not([data-theme="light"]) {
+    --lj-cream: #1d1812; --lj-cream-d: #282119; --lj-white: #2a231b; --lj-navy: #eadfc6;
+    --lj-text: #e8dec8; --lj-muted: #b3a383; --lj-border: #4b3f2f; --lj-green: #86a65a; --lj-track: #282119;
+  }
+}
+.likeum-jar[data-theme="dark"] {
+  --lj-cream: #1d1812; --lj-cream-d: #282119; --lj-white: #2a231b; --lj-navy: #eadfc6;
+  --lj-text: #e8dec8; --lj-muted: #b3a383; --lj-border: #4b3f2f; --lj-green: #86a65a; --lj-track: #282119;
+}
+.likeum-jar *, .likeum-jar *::before, .likeum-jar *::after { box-sizing: border-box; }
+.likeum-jar h2 { font-family: var(--lj-display-font); font-weight: normal; color: var(--lj-navy); margin: 0 0 0.5rem; }
+.likeum-jar [hidden] { display: none !important; }
+.likeum-jar dl, .likeum-jar dd, .likeum-jar ul, .likeum-jar ol { margin: 0; padding: 0; }
+.likeum-jar li { list-style: none; }
+.likeum-jar a { color: var(--lj-navy); }
+.likeum-jar button, .likeum-jar input, .likeum-jar select { font: inherit; }
+.lj-title { font-size: 2rem; margin-bottom: 0.25rem; }
+.lj-title-show { color: var(--lj-muted); font-size: 0.6em; }
+.lj-sub { color: var(--lj-muted); margin: 0 0 1.25rem; }
+
+.lj { max-width: var(--lj-track, 60rem); margin: 0 auto; padding: 0 1.25rem 2.5rem; }
+
+.lj-hero {
+  display: grid;
+  grid-template-columns: minmax(10rem, 15rem) 1fr;
+  gap: 2rem;
+  align-items: center;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--lj-border);
+  border-radius: 14px;
+  background: var(--lj-cream);
+}
+@media (max-width: 640px) {
+  .lj-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1rem; }
+  .lj-jar { max-width: 11rem; }
+}
+
+.lj-jar { width: 100%; height: auto; overflow: visible; }
+.lj-glass { fill: var(--lj-white); }
+.lj-sats { fill: var(--lj-orange); }
+#lj-fill, #lj-surface { transition: y 0.9s ease-out, transform 0.9s ease-out; }
+@media (prefers-reduced-motion: reduce) { #lj-fill, #lj-surface { transition: none; } }
+.lj-cut { fill: none; stroke: var(--lj-white); stroke-width: 4; stroke-linecap: round; opacity: 0.85; }
+.lj-outline { fill: none; stroke: var(--lj-navy); stroke-width: 5; stroke-linejoin: round; }
+.lj-lid { fill: var(--lj-navy); }
+.lj-lid-cut { fill: none; stroke: var(--lj-cream); stroke-width: 2.2; stroke-linecap: round; }
+.lj-label { fill: var(--lj-cream); stroke: var(--lj-navy); stroke-width: 3; stroke-linejoin: round; }
+.lj-label-text { font-family: var(--lj-display-font); font-size: 30px; fill: var(--lj-navy); letter-spacing: 2px; }
+
+.lj-stats { display: flex; flex-wrap: wrap; gap: 1rem 2.2rem; }
+@media (max-width: 640px) { .lj-stats { justify-content: center; } }
+.lj-stat dt { font-size: 0.92rem; color: var(--lj-muted); }
+.lj-stat dd { display: flex; flex-direction: column; }
+.lj-stat-num { font-family: var(--lj-display-font); font-size: 2.3rem; line-height: 1.1; color: var(--lj-navy); }
+.lj-stat-sub { font-size: 0.88rem; color: var(--lj-muted); }
+
+.lj-tip { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--lj-border); }
+.lj-tip h2 { font-family: var(--lj-display-font); font-size: 1.25rem; font-weight: normal; color: var(--lj-navy); }
+.lj-tip p { font-size: 0.95rem; color: var(--lj-muted); margin: 0.2rem 0 0.6rem; }
+.lj-tip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+@media (max-width: 640px) { .lj-tip-row { justify-content: center; } }
+.lj-address {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--lj-border);
+  border-radius: 8px;
+  background: var(--lj-white);
+  font-size: 0.95rem;
+  word-break: break-all;
+}
+.lj-copy, .lj-open {
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--lj-border);
+  background: var(--lj-white);
+  color: var(--lj-text);
+  cursor: pointer;
+  text-decoration: none;
+}
+/* Dark ink on the orange in both themes: the orange does not change, so neither does the ink. */
+.lj-open { background: var(--lj-orange); border-color: var(--lj-orange); color: #2d2010; }
+.lj-copy:hover, .lj-open:hover { border-color: var(--lj-navy); }
+
+.lj-hosts { margin-top: 1.75rem; }
+.lj-hosts h2, .lj-eps-head {
+  font-family: var(--lj-display-font);
+  font-weight: normal;
+  font-size: 1.5rem;
+  color: var(--lj-navy);
+  margin-bottom: 0.6rem;
+}
+/* The total by speaker: one row each, name · bar · ums · sats · share. */
+.lj-hosts-list { list-style: none; display: grid; gap: 0.5rem; }
+.lj-host {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) 1fr auto auto 3rem;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--lj-border);
+  border-radius: 12px;
+  background: var(--lj-cream);
+}
+.lj-host-name { font-family: var(--lj-display-font); color: var(--lj-navy); font-size: 1.1rem; }
+.lj-host.is-unnamed .lj-host-name { font-family: inherit; font-style: italic; color: var(--lj-muted); font-size: 1rem; }
+.lj-host-ums, .lj-host-sats { white-space: nowrap; font-size: 0.95rem; }
+.lj-host-sats, .lj-host-share { color: var(--lj-muted); }
+.lj-host-share { text-align: right; font-size: 0.9rem; }
+@media (max-width: 640px) {
+  .lj-host { grid-template-columns: 1fr auto auto; }
+  .lj-host .lj-bar { grid-column: 1 / -1; grid-row: 2; }
+  .lj-host-share { display: none; }
+}
+.lj-eps-head { margin-top: 2rem; }
+.lj-eps { list-style: none; display: grid; gap: 0.6rem; }
+.lj-ep {
+  display: grid;
+  grid-template-columns: 1fr minmax(8rem, 14rem);
+  gap: 0.2rem 1rem;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--lj-border);
+  border-radius: 12px;
+  background: var(--lj-white);
+}
+.lj-ep.is-top { border-color: var(--lj-orange); box-shadow: inset 4px 0 0 var(--lj-orange); }
+.lj-ep-title { display: flex; gap: 0.6rem; align-items: baseline; color: var(--lj-text); text-decoration: none; min-width: 0; }
+.lj-ep-title:hover span:last-child { text-decoration: underline; }
+.lj-ep-title span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lj-ep-num { font-family: var(--lj-display-font); color: var(--lj-navy); white-space: nowrap; }
+.lj-ep-count { display: flex; align-items: center; gap: 0.6rem; }
+.lj-bar { flex: 1; height: 0.7rem; border-radius: 999px; background: var(--lj-cream-d, var(--lj-cream)); position: relative; overflow: hidden; }
+.lj-bar::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background: var(--lj-orange); border-radius: inherit; }
+.lj-ep-ums { white-space: nowrap; font-size: 0.95rem; min-width: 4.5rem; text-align: right; }
+.lj-ep-meta { grid-column: 1 / -1; font-size: 0.86rem; color: var(--lj-muted); }
+@media (max-width: 640px) { .lj-ep { grid-template-columns: 1fr; } }
+.lj-empty { color: var(--lj-muted); font-style: italic; padding: 0.5rem 0; }
+
+.lj-note, .lj-how { margin-top: 1rem; font-size: 0.92rem; color: var(--lj-muted); max-width: 46rem; }
+
+/* The Like'um Jar: two words on the label, the breakdown by word, and an
+ * episode's bar split into its ums (orange) and likes (green). */
+.lj-label-text { font-size: 24px; }
+.lj-label-small { font-size: 16px; }
+.lj-words, .lj-compare { margin-top: 1.75rem; }
+.lj-words h2, .lj-compare h2 {
+  font-family: var(--lj-display-font);
+  font-weight: normal;
+  font-size: 1.5rem;
+  color: var(--lj-navy);
+  margin-bottom: 0.6rem;
+}
+.lj-words .lj-host:nth-child(2) .lj-bar::after { background: var(--lj-green); }
+.lj-bar-split { display: flex; }
+.lj-bar-split::after { content: none; }
+.lj-bar-um { background: var(--lj-orange); height: 100%; }
+.lj-bar-like { background: var(--lj-green); height: 100%; }
+.lj-ep-ums { min-width: 8rem; }
+
+/* Words and the filler share. */
+.lj-stats { gap: 1rem 1.8rem; }
+
+.lj-meter, .lj-awards { margin-top: 1.75rem; }
+.lj-meter h2, .lj-awards h2 {
+  font-family: var(--lj-display-font);
+  font-weight: normal;
+  font-size: 1.5rem;
+  color: var(--lj-navy);
+  margin-bottom: 0.6rem;
+}
+.lj-meter {
+  padding: 1rem 1.4rem 1.1rem;
+  border: 1px solid var(--lj-border);
+  border-radius: 14px;
+  background: var(--lj-cream);
+}
+.lj-meter-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+.lj-meter-pct { font-family: var(--lj-display-font); font-size: 3rem; line-height: 1; color: var(--lj-navy); }
+.lj-meter-of { color: var(--lj-muted); }
+.lj-meter-dial { margin: 0.9rem 0 0.3rem; }
+.lj-meter-track {
+  position: relative;
+  height: 1.1rem;
+  border-radius: 999px;
+  overflow: visible;
+  background: var(--lj-white);
+  border: 1px solid var(--lj-border);
+}
+/* Five bands, green to orange: a quiet ramp, not traffic lights. */
+.lj-meter-band { position: absolute; top: 0; bottom: 0; left: var(--from); width: calc(var(--to) - var(--from)); }
+.lj-meter-band:nth-child(1) { background: var(--lj-green); opacity: 0.55; border-radius: 999px 0 0 999px; }
+.lj-meter-band:nth-child(2) { background: var(--lj-green); opacity: 0.3; }
+.lj-meter-band:nth-child(3) { background: var(--lj-orange); opacity: 0.25; }
+.lj-meter-band:nth-child(4) { background: var(--lj-orange); opacity: 0.5; }
+.lj-meter-band:nth-child(5) { background: var(--lj-orange); opacity: 0.8; border-radius: 0 999px 999px 0; }
+.lj-meter-needle {
+  position: absolute;
+  top: -0.45rem;
+  bottom: -0.45rem;
+  left: 0;
+  width: 0.3rem;
+  margin-left: -0.15rem;
+  border-radius: 2px;
+  background: var(--lj-navy);
+  transform: translateX(0);
+  transition: left 1.2s cubic-bezier(.2, 1.4, .4, 1);
+}
+.lj-meter:not([hidden]) .lj-meter-needle { left: var(--at, 0%); }
+.lj-meter-scale { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--lj-muted); margin-top: 0.35rem; }
+.lj-meter-verdict { margin-top: 0.5rem; }
+/* Where everyday talk sits (ums and uhs per 100 words), for comparison. */
+.lj-meter-everyday {
+  position: absolute;
+  top: -0.3rem;
+  bottom: -0.3rem;
+  left: var(--at, 85%);
+  border-left: 2px dashed var(--lj-muted);
+}
+.lj-meter-everyday span {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: var(--lj-muted);
+  white-space: nowrap;
+}
+.lj-meter-vs { margin-top: 0.4rem; font-size: 0.92rem; color: var(--lj-muted); }
+.lj-meter-label { font-family: var(--lj-display-font); color: var(--lj-navy); font-size: 1.15rem; }
+
+.lj-award-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.8rem; }
+.lj-award {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--lj-border);
+  border-radius: 14px;
+  background: var(--lj-cream);
+  position: relative;
+  overflow: hidden;
+}
+/* A rosette ribbon cut into each card's corner. */
+.lj-award::after {
+  content: '';
+  position: absolute;
+  top: -1.1rem;
+  right: -1.1rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--lj-orange);
+  opacity: 0.85;
+}
+.lj-award-smooth::after, .lj-award-likest::after { background: var(--lj-green); }
+.lj-award-title { font-size: 0.85rem; color: var(--lj-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.lj-award-who { font-family: var(--lj-display-font); font-size: 1.35rem; color: var(--lj-navy); text-decoration: none; line-height: 1.2; }
+a.lj-award-who:hover { text-decoration: underline; }
+.lj-award-line { font-size: 0.92rem; color: var(--lj-text); }
+
+.lj-host-name small.lj-host-sub {
+  display: block;
+  font-family: var(--lj-font);
+  font-size: 0.8rem;
+  color: var(--lj-muted);
+  letter-spacing: 0;
+}
+
+/* The fillers falling into the jar. */
+.lj-jar-wrap { position: relative; cursor: pointer; }
+/* Ends at the lid's top edge (um-jar-section.js sets its height): a word is
+   cut off there, as if it dropped in through the lid. */
+.lj-bubbles { position: absolute; top: -2.5rem; left: 0; right: 0; height: 4.3rem; pointer-events: none; overflow: hidden; z-index: 1; }
+.lj-bubble {
+  position: absolute;
+  top: 0;
+  left: var(--x, 50%);
+  padding: 0.05rem 0.5rem;
+  border: 1.5px solid var(--lj-navy);
+  border-radius: 999px;
+  background: var(--lj-white);
+  color: var(--lj-navy);
+  font-family: var(--lj-display-font);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(var(--tilt, 0deg));
+  animation: lj-drop 1.3s cubic-bezier(.5, 0, .9, .6) forwards;
+}
+@keyframes lj-drop {
+  0%   { opacity: 0; transform: translate(-50%, -0.5rem) rotate(var(--tilt, 0deg)) scale(0.8); }
+  15%  { opacity: 1; transform: translate(-50%, 0) rotate(var(--tilt, 0deg)) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, var(--fall, 4.5rem)) rotate(calc(var(--tilt, 0deg) * -1)) scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lj-bubble { display: none; }
+  .lj-meter-needle { transition: none; }
+}
+
+/* Who pays: the payers' tab, covering someone else's ums, and who chipped in. */
+.lj-tab { margin: 0.1rem 0 0.8rem; font-size: 0.95rem; color: var(--lj-muted); }
+.lj-tab strong { color: var(--lj-navy); font-weight: 600; }
+.lj-host.is-free .lj-bar { opacity: 0.55; }
+.lj-cover-btn {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--lj-orange);
+  background: transparent;
+  color: var(--lj-navy);
+  cursor: pointer;
+}
+.lj-cover-btn:hover { background: var(--lj-orange); color: #2d2010; }
+.lj-cover, .lj-chipped { margin-top: 1.75rem; }
+.lj-cover h2, .lj-chipped h2 {
+  font-family: var(--lj-display-font);
+  font-size: 1.35rem;
+  font-weight: normal;
+  color: var(--lj-navy);
+}
+.lj-cover > p, .lj-chipped-total { font-size: 0.95rem; color: var(--lj-muted); margin: 0.2rem 0 0.7rem; }
+.lj-chipped-total strong { color: var(--lj-navy); font-size: 1.15rem; }
+.lj-cover-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.lj-cover-form label { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--lj-text); }
+.lj-cover-form select, .lj-cover-form input {
+  font: inherit;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--lj-border);
+  border-radius: 8px;
+  background: var(--lj-cream);
+  color: var(--lj-text);
+}
+.lj-cover-form input { width: 8rem; }
+.lj-cover-go {
+  font: inherit;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--lj-orange);
+  color: #2d2010;
+  cursor: pointer;
+}
+.lj-cover-go:disabled { opacity: 0.6; cursor: progress; }
+.lj-cover-out { margin-top: 0.7rem; }
+.lj-cover-out p { margin: 0.3rem 0; }
+.lj-invoice {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.75rem;
+  word-break: break-all;
+  border: 1px dashed var(--lj-border);
+  border-radius: 8px;
+  color: var(--lj-muted);
+}
+.lj-cover-err { color: var(--lj-orange); }
+.lj-cover-note { font-size: 0.88rem; color: var(--lj-muted); }
+.lj-chipped-recent { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.5rem; }
+.lj-chipped-recent li { padding: 0.5rem 0.8rem; border-left: 3px solid var(--lj-green); background: var(--lj-cream); border-radius: 0 8px 8px 0; }
+.lj-chip-who { display: block; font-size: 0.82rem; color: var(--lj-muted); }
+.lj-chipped-recent q { color: var(--lj-text); }
+
+/* How the show stacks up: its own bar in navy, everyday talk dashed. */
+.lj-compare-note { font-size: 0.92rem; color: var(--lj-muted); margin: 0.2rem 0 0.6rem; }
+.lj-compare .lj-host.is-ours .lj-host-name { font-weight: bold; color: var(--lj-navy); }
+.lj-compare .lj-host.is-ours .lj-bar::after { background: var(--lj-navy); }
+.lj-compare .lj-host.is-everyday .lj-bar::after { background: transparent; border: 2px dashed var(--lj-muted); box-sizing: border-box; }
+.lj-compare .lj-host.is-everyday .lj-host-name { font-style: italic; }
