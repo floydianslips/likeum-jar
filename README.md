@@ -7,6 +7,10 @@ else's ums. A drop-in widget shows the jar on your website: the jar filling up,
 a Filler-o-meter, the Um-my Awards, who said what, episode by episode, and how
 your show stacks up against other podcasts.
 
+When the jar fills up, use it to donate the sats to a worthy cause. Pick one
+with your listeners: an open-source developer, a legal defence fund, a local
+charity. Your ums end up doing some good.
+
 It was built for *You Are The Algorithm* and has been running there since December 2026.
 
 ![The widget](docs/widget.png)
