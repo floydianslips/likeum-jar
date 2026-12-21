@@ -7,7 +7,7 @@ else's ums. A drop-in widget shows the jar on your website: the jar filling up,
 a Filler-o-meter, the Um-my Awards, who said what, episode by episode, and how
 your show stacks up against other podcasts.
 
-It was built for *You Are The Algo* and has been running there since December 2026.
+It was built for *You Are The Algorithm* and has been running there since December 2026.
 
 ![The widget](docs/widget.png)
 
