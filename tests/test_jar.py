@@ -135,3 +135,13 @@ def test_compare_load_skips_empty_shows(tmp_path):
     assert compare.load(tmp_path / "missing.json") is None
     s = compare.summarize("A", [{"ums": 2, "uhs": 1, "likes": 3, "words": 200}])
     assert s["ums_per_100"] == 1.0 and s["fillers_per_100"] == 2.5
+
+
+def test_a_show_not_counted_this_run_keeps_its_last_numbers(tmp_path):
+    p = tmp_path / "compare.json"
+    p.write_text(json.dumps({"shows": [{"name": "Other", "ums_per_100": 0.2}, {"name": "Gone", "ums_per_100": 1},
+                                        {"name": "Mine", "ums_per_100": 1.2}]}))
+    new = [{"name": "Mine", "ums_per_100": 1.25}]
+    got = compare.keep_earlier(new, ["Mine", "Other"], p)
+    assert [s["name"] for s in got] == ["Mine", "Other"] and got[0]["ums_per_100"] == 1.25
+    assert compare.keep_earlier(new, ["Mine"], tmp_path / "missing.json") == new

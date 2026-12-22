@@ -47,6 +47,22 @@ def summarize(name, episodes):
     }
 
 
+def keep_earlier(shows, listed, path):
+    """A listed show this run could not count (its feed was down, a download
+    failed, --count-only with nothing heard) keeps its last numbers instead of
+    dropping off the page. A show taken out of the config goes."""
+    import json
+    try:
+        before = json.loads(path.read_text(encoding="utf-8")).get("shows") or []
+    except (OSError, ValueError):
+        return shows
+    have = {s["name"] for s in shows}
+    kept = [s for s in before if isinstance(s, dict) and s.get("name") in listed and s["name"] not in have]
+    for s in kept:
+        print(f"{s['name']}: not counted this run, keeping its last numbers")
+    return shows + kept
+
+
 def run(cfg, per_show, fetch_text, get_model, count_only=False):
     """Hear what is new, count everything heard, write compare.json."""
     import json
@@ -81,6 +97,7 @@ def run(cfg, per_show, fetch_text, get_model, count_only=False):
             s = summarize(show.name, heard)
             print(f"  -> {s['ums_per_100']} ums per 100 words over {len(heard)} episodes")
             shows.append(s)
+    shows = keep_earlier(shows, [c.name for c in cfg.compare], cfg.compare_file)
     out = {"generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "model": cfg.model, "shows": sorted(shows, key=lambda s: s["ums_per_100"] or 0)}
     cfg.data_dir.mkdir(parents=True, exist_ok=True)
